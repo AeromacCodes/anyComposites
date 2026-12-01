@@ -14,14 +14,6 @@ const menuLinks = [
   { label: 'Sectors', href: '#capabilities' },
 ];
 
-const sectorLinks = [
-  { label: 'Aerospace', href: '#sector-aerospace' },
-  { label: 'UAV & Defence', href: '#sector-uav-defence' },
-  { label: 'Automotive', href: '#sector-automotive' },
-  { label: 'Medical', href: '#sector-medical' },
-  { label: 'Sports', href: '#sector-sports' },
-];
-
 export default function SiteNavbar() {
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -34,7 +26,10 @@ export default function SiteNavbar() {
       const y = window.scrollY;
       setScrolled(y > 40);
       if (Math.abs(y - lastY.current) > 6) {
-        setHidden(y > lastY.current && y > 160);
+        // the logo and menu stay through the whole landing film; hiding on scroll starts from the Sectors section
+        const runway = document.querySelector('.hero-runway');
+        const filmEnd = runway ? runway.getBoundingClientRect().bottom + y : 0;
+        setHidden(y > lastY.current && y > Math.max(160, filmEnd - 10));
         lastY.current = y;
       }
     };
@@ -70,7 +65,8 @@ export default function SiteNavbar() {
     <>
       <header className={navClass}>
         <a href="#home" className="ac-nav__brand" onClick={close} aria-label="Any Composites home">
-          anycomposites
+          <img className="ac-nav__logo" src="/images/logo-white-symbol.png" alt="" width="1200" height="1086" />
+          <span className="ac-nav__brand-text">Any Composites</span>
         </a>
 
         <button
@@ -95,15 +91,6 @@ export default function SiteNavbar() {
                 {link.label}
               </a>
             ))}
-            <ol className="ac-menu__subs">
-              {sectorLinks.map((s, i) => (
-                <li key={s.href}>
-                  <a href={s.href} onClick={close} style={{ '--i': menuLinks.length + i }}>
-                    <span aria-hidden="true">{i + 1}.</span> {s.label}
-                  </a>
-                </li>
-              ))}
-            </ol>
           </nav>
         </div>
       </div>

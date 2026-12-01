@@ -1,14 +1,98 @@
-import { Cross, Cpu, Layers3, Plane, Settings2, ShieldCheck } from 'lucide-react';
-import { companyData } from './data/anyCompositesData';
 import SiteNavbar from './components/SiteNavbar';
+import SiteFooter from './components/SiteFooter';
 
-const capabilities = [[Layers3, 'Composite', 'Engineering'], [Settings2, 'Tooling &', 'Manufacturing'], [Cpu, 'Material', 'Optimization'], [Cross, 'Application-Specific', 'Solutions']];
-const steps = [['01', 'Material Preparation', '/images/hero_carbon_weave.jpg'], ['02', 'Precision Hand Layup', '/images/portrait_composite_part.jpg'], ['03', 'Vacuum Infusion', '/images/precision_composite_hardware.jpg'], ['04', 'Curing & Finishing', '/images/square_autoclave.jpg']];
-const industries = [[Plane, 'Aerospace'], [Cpu, 'UAV & Defence'], [Settings2, 'Industrial'], [Cross, 'Medical'], [ShieldCheck, 'Marine']];
+// About us: same language as the landing page (black, NB International capitals, plain labels, hairlines),
+// with its own layout per section
+const capabilities = [
+  ['Composite engineering', 'Laminate design, CAD/CAE and simulation for structures that are light, stiff and strong.'],
+  ['Tooling & manufacturing', 'Moulds, fixtures and composite production, from the first prototype to batch parts.'],
+  ['Material optimisation', 'The right fibre, resin and layup for each part: weight, strength and cost in balance.'],
+  ['Application-specific solutions', 'Parts engineered around the loads and environment of every application.'],
+];
+const steps = [
+  ['01', 'Material preparation', '/images/hero_carbon_weave.jpg'],
+  ['02', 'Precision hand layup', '/images/portrait_composite_part.jpg'],
+  ['03', 'Vacuum infusion', '/images/precision_composite_hardware.jpg'],
+  ['04', 'Curing & finishing', '/images/square_autoclave.jpg'],
+];
+const metrics = [
+  ['5+', 'Industries served'],
+  ['Multi-process', 'Manufacturing capability'],
+  ['Engineered', 'For high-performance applications'],
+];
 
 export default function AboutPage() {
-  return <div className="about-page">
-    <SiteNavbar />
-    <main><section className="about-hero"><img src="/images/about-cleanroom-hero.png" alt="Advanced composite manufacturing facility" /><div className="about-hero-overlay" /><div className="about-hero-copy"><div className="about-label">About us <i /></div><h1>Engineering<br /><em>lightweight</em><br />performance</h1><p>Advanced composite manufacturing for high-strength, lightweight, and durable applications.</p></div></section><section className="about-intro about-shell"><div><div className="about-label">Who we are <i /></div><h2>Built Around<br /><em>Performance</em></h2></div><p>ANY COMPOSITES is an engineering-focused manufacturer specializing in advanced composite structures. We combine material expertise, design engineering and precision manufacturing to deliver reliable, high-performance solutions across industries.</p></section><section className="about-capabilities about-shell"><div className="about-label">Our capabilities <i /></div><div className="capability-grid">{capabilities.map(([Icon,a,b])=><div className="capability" key={a}><Icon /><p>{a}<br />{b}</p></div>)}</div></section><section className="about-process about-shell"><div className="about-label">Manufacturing expertise <i /></div><div className="process-grid">{steps.map(([num,title,image])=><article key={num}><div className="process-image"><img src={image} alt={title} /></div><div><b>{num}</b><span>{title}</span></div></article>)}</div></section><section className="about-industries about-shell"><div className="about-label">Industries we serve <i /></div><div className="industry-grid">{industries.map(([Icon,name])=><div key={name}><Icon /><span>{name}</span></div>)}</div></section><section className="about-metrics"><div><strong>5+</strong><span>Industries Served</span></div><div><strong>Multi-Process</strong><span>Manufacturing Capability</span></div><div><strong>Engineered</strong><span>for High-Performance Applications</span></div></section></main>
-  </div>;
+  return (
+    <div className="pdf-site about-v2">
+      <SiteNavbar />
+      <main>
+        <section className="ab-hero" aria-labelledby="about-title">
+          <img className="ab-hero__img" src="/images/about-hq-dusk.jpg" alt="Any Composites facility at dusk" />
+          <div className="ab-hero__shade" aria-hidden="true" />
+          <div className="ab-hero__content">
+            <div className="ab-hero__meta">
+              <span>About us</span>
+              <span>Navi Mumbai, India</span>
+            </div>
+            <h1 id="about-title">Engineering lightweight<br />performance.</h1>
+            <p>Advanced composite manufacturing for high-strength, lightweight and durable applications.</p>
+          </div>
+        </section>
+
+        <section className="ab-statement" aria-label="Who we are">
+          <span className="ab-label">Who we are</span>
+          <p>
+            <strong>ANY COMPOSITES is an engineering-focused manufacturer specialising in advanced composite structures.</strong>{' '}
+            We combine material expertise, design engineering and precision manufacturing to deliver reliable,
+            high-performance solutions across industries.
+          </p>
+        </section>
+
+        <section className="ab-caps" aria-labelledby="ab-caps-title">
+          <div className="ab-head">
+            <span className="ab-label">Our capabilities</span>
+            <h2 id="ab-caps-title">What we do.</h2>
+          </div>
+          <ol className="ab-caps__grid">
+            {capabilities.map(([title, text], i) => (
+              <li key={title}>
+                <span className="ab-num">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="ab-process" aria-labelledby="ab-process-title">
+          <div className="ab-head ab-head--split">
+            <div>
+              <span className="ab-label">Manufacturing expertise</span>
+              <h2 id="ab-process-title">From fibre<br />to part.</h2>
+            </div>
+            <p>Every part goes through the same controlled process, from cut fabric to a cured, finished laminate.</p>
+          </div>
+          <div className="ab-process__strip">
+            {steps.map(([num, title, image]) => (
+              <figure key={num}>
+                <div className="ab-process__img"><img src={image} alt={title} loading="lazy" /></div>
+                <figcaption><span className="ab-num">{num}</span>{title}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        <section className="ab-metrics" aria-label="Key facts">
+          {metrics.map(([value, label]) => (
+            <div key={value}>
+              <strong>{value}</strong>
+              <span>{label}</span>
+            </div>
+          ))}
+        </section>
+
+        <SiteFooter />
+      </main>
+    </div>
+  );
 }

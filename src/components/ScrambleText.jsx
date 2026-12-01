@@ -50,7 +50,11 @@ export default function ScrambleText({
   onDoneRef.current = onDone;
 
   useEffect(() => {
-    if (!play) return undefined;
+    if (!play) {
+      setElapsed(null);
+      doneRef.current = false;
+      return undefined;
+    }
 
     if (prefersReducedMotion()) {
       setElapsed(Infinity);

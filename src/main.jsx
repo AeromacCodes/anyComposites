@@ -2,6 +2,18 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App'
 import './index.css'
+import { initReveal } from './reveal'
+
+// a refresh always starts the site from the beginning (top of the landing film), not where the visitor was
+if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+{
+  const h = window.location.hash;
+  if (h && h !== '#about-us' && h !== '#careers') {
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+  window.scrollTo(0, 0);
+  window.addEventListener('pageshow', () => window.scrollTo(0, 0));
+}
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -32,3 +44,5 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     </ErrorBoundary>
   </React.StrictMode>,
 )
+
+initReveal()

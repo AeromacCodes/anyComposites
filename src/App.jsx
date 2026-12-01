@@ -1,14 +1,13 @@
-import { Car, Cross, Plane, ShieldCheck, Trophy, Instagram, Linkedin } from 'lucide-react';
+import { Car, Cross, Plane, ShieldCheck, Trophy } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { companyData } from './data/anyCompositesData';
 import AboutPage from './AboutPage';
-import SectorPage from './SectorPage';
 import CareersPage from './CareersPage';
 import SiteNavbar from './components/SiteNavbar';
 import CookieConsent from './components/CookieConsent';
 import ScrambleText from './components/ScrambleText';
 import HeroForge from './components/HeroForge';
-import OurWork from './components/OurWork';
+import SiteFooter from './components/SiteFooter';
 import ProductCarousel from './components/ProductCarousel';
 import ProcessSteps from './components/ProcessSteps';
 
@@ -18,7 +17,8 @@ const sectors = [
     number: '01',
     name: 'AEROSPACE',
     tagline: 'UAV & AIRFRAME STRUCTURES',
-    image: '/images/sector-aerospace.jpg',
+    image: '/images/sector-aerospace-carbon.jpg',
+    imagePosition: '14% center',
     fallback: '/images/aerospace_uav.jpg',
     heading: 'LIGHTWEIGHT BY DESIGN. STRONG BY ENGINEERING.',
     description: 'High-performance composite structures engineered for unmanned systems and aerospace applications where strength, stiffness and reliability are mission critical.',
@@ -35,8 +35,8 @@ const sectors = [
     number: '02',
     name: 'UAV & DEFENCE',
     tagline: 'TACTICAL & SURVEILLANCE SYSTEMS',
-    image: '/images/sector-uav-defence.jpg',
-    imagePosition: '72% center',
+    image: '/images/sector-uav-carbon.jpg',
+    imagePosition: '22% center',
     fallback: '/images/precision_composite_hardware.jpg',
     heading: 'ENGINEERED FOR EXTREME MISSION DEMANDS.',
     description: 'Advanced composite solutions for unmanned tactical systems, high-altitude surveillance, and ruggedized hardware built to withstand extreme environmental stress.',
@@ -53,7 +53,8 @@ const sectors = [
     number: '03',
     name: 'AUTOMOTIVE',
     tagline: 'MOTORSPORT & HIGH-PERFORMANCE MOBILITY',
-    image: '/images/sector-automotive.jpg',
+    image: '/images/sector-automotive-carbon.jpg',
+    imagePosition: '64% center',
     fallback: '/images/hero_carbon_weave.jpg',
     heading: 'RACE-PROVEN RIGIDITY WITH WEIGHT REDUCTION.',
     description: 'Performance-driven CFRP components delivering maximum structural efficiency, low unsprung mass, and flawless cosmetic weaves for supercars and next-gen mobility.',
@@ -70,7 +71,8 @@ const sectors = [
     number: '04',
     name: 'MEDICAL',
     tagline: 'PROSTHETICS & PRECISION BIOMEDICAL',
-    image: '/images/sector-medical.jpg',
+    image: '/images/sector-medical-blade.jpg',
+    imagePosition: '58% center',
     fallback: '/images/portrait_composite_part.jpg',
     heading: 'BIO-COMPATIBLE & ERGONOMIC PRECISION.',
     description: 'Ultra-lightweight composites custom-tailored for dynamic prosthetics, surgical robotic arms, and medical imaging structures requiring X-ray radiolucency and fatigue durability.',
@@ -87,7 +89,8 @@ const sectors = [
     number: '05',
     name: 'SPORTS',
     tagline: 'ELITE ATHLETIC & RACING SYSTEMS',
-    image: '/images/sector-sports.jpg',
+    image: '/images/sector-sports-paddle.jpg',
+    imagePosition: '45% center',
     fallback: '/images/custom_sheets_tubes.jpg',
     heading: 'PRECISION, STIFFNESS & COMPETITIVE POWER.',
     description: 'Precision sporting composites delivering maximum energy transfer, structural resilience, and vibration damping for competitive athletes and high-performance equipment.',
@@ -98,16 +101,34 @@ const sectors = [
       'Racing Boat Hydrodynamic Paddles & Oars'
     ],
     route: '#sector-sports'
+  },
+  {
+    id: 'marine',
+    number: '06',
+    name: 'MARINE',
+    tagline: 'UNMANNED & HIGH-PERFORMANCE VESSELS',
+    image: '/images/sector-marine-usv.jpg',
+    imagePosition: '40% center',
+    fallback: '/images/hero_carbon_weave.jpg',
+    heading: 'BUILT FOR SALT, SPRAY & SPEED.',
+    description: 'Lightweight, corrosion-proof composite structures for unmanned surface vessels and high-performance craft, engineered for wave-slam loads, stability and long service life at sea.',
+    capabilities: [
+      'Carbon Fiber Hull Decks & Superstructures',
+      'Sensor Masts & Radar-Transparent Housings',
+      'Corrosion-Proof Hatches, Fairings & Panels',
+      'Impact-Resistant Laminates for Wave-Slam Loads'
+    ],
+    route: '#sector-marine'
   }
 ];
 
 const products = [
-  ['01', 'CFRP SHEETS', 'Twill / Plain Weave|Matte / Gloss Finish|Custom Thickness Options|Structural Grade', '/images/hero_carbon_weave.jpg'],
-  ['02', 'GFRP SHEETS', 'Plain Weave|Corrosion Resistant|Custom Thickness Options|Lightweight & Durable', '/images/custom_sheets_tubes.jpg'],
-  ['03', 'CFRP TUBES', 'ROUND / SQUARE / RECTANGULAR / HOLLOW|OD / ID Options|Variable Wall Thickness|High Rigidity|Lightweight Structures', '/images/precision_composite_hardware.jpg'],
-  ['04', 'CFRP RODS', 'FULL / SOLID|Multiple Diameters|High Strength|Low Weight|Precision Tolerance', '/images/square_autoclave.jpg'],
-  ['05', 'CNC CUT CFRP SHEETS', 'High Precision Cutting|Complex Geometries|Tight Tolerances|Custom Designs', '/images/custom_sheets_tubes.jpg'],
-  ['06', 'COMPOSITE CONNECTORS', 'Lightweight Integration|Multi-Angle Configurations|Corrosion Resistant|Custom Solutions', '/images/portrait_composite_part.jpg'],
+  ['01', 'CFRP SHEETS', 'Twill / Plain Weave|Matte / Gloss Finish|Custom Thickness Options|Structural Grade', '/images/product-cfrp-sheets.jpg'],
+  ['02', 'GFRP SHEETS', 'Plain Weave|Corrosion Resistant|Custom Thickness Options|Lightweight & Durable', '/images/product-gfrp-sheets.jpg'],
+  ['03', 'CFRP TUBES', 'ROUND / SQUARE / RECTANGULAR / HOLLOW|OD / ID Options|Variable Wall Thickness|High Rigidity|Lightweight Structures', '/images/product-cfrp-tubes.jpg'],
+  ['04', 'CFRP RODS', 'FULL / SOLID|Multiple Diameters|High Strength|Low Weight|Precision Tolerance', '/images/product-cfrp-rods.jpg'],
+  ['05', 'CNC CUT CFRP SHEETS', 'High Precision Cutting|Complex Geometries|Tight Tolerances|Custom Designs', '/images/product-cnc-cfrp-sheets.jpg'],
+  ['06', 'COMPOSITE CONNECTORS', 'Lightweight Integration|Multi-Angle Configurations|Corrosion Resistant|Custom Solutions', '/images/product-composite-connectors.jpg'],
 ];
 
 const KEEP_UPPER = new Set(['UAV', 'CNC', 'CFRP', 'GFRP', 'VTOL', 'RF']);
@@ -131,6 +152,7 @@ export default function App() {
   const [activeSector, setActiveSector] = useState(0);
   const capabilitiesRef = useRef(null);
   const productsRef = useRef(null);
+  const heroRunwayRef = useRef(null);
   const sectorsRunwayRef = useRef(null);
 
   useEffect(() => {
@@ -153,7 +175,15 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleSectorClick = (index) => {
+  // phones: keep the active sector's tab in view in the sliding tab strip
+  useEffect(() => {
+    const tab = document.querySelectorAll('.wp-tabs .wp-tab')[activeSector];
+    const strip = tab?.parentElement;
+    if (!tab || !strip || strip.scrollWidth <= strip.clientWidth) return;
+    strip.scrollTo({ left: tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2, behavior: 'smooth' });
+  }, [activeSector]);
+
+  const handleSectorClick = (index, behavior = 'smooth') => {
     setActiveSector(index);
     const runway = sectorsRunwayRef.current;
     if (!runway) return;
@@ -161,14 +191,32 @@ export default function App() {
     const runwayTop = window.scrollY + rect.top;
     const scrollableDistance = runway.offsetHeight - window.innerHeight;
     const targetScroll = runwayTop + (index / (sectors.length - 1)) * scrollableDistance;
-    window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+    window.scrollTo({ top: targetScroll, behavior });
   };
 
   useEffect(() => {
     const updateRoute = () => {
       const hash = window.location.hash;
+      if (hash.startsWith('#sector-')) {
+        const index = sectors.findIndex((s) => s.route === hash);
+        setRoute('');
+        // wait for the home page to be laid out (it may be coming back from the About page)
+        let tries = 0;
+        const go = () => {
+          tries += 1;
+          if (!sectorsRunwayRef.current && tries < 40) { setTimeout(go, 50); return; }
+          const jump = () => {
+            if (index >= 0) handleSectorClick(index, 'auto');
+            else document.getElementById('capabilities')?.scrollIntoView();
+          };
+          jump();
+          setTimeout(jump, 400); // again once images above have laid out
+        };
+        setTimeout(go, 50);
+        return;
+      }
       setRoute(hash);
-      if (hash.startsWith('#sector-') || hash === '#about-us' || hash === '#careers') {
+      if (hash === '#about-us' || hash === '#careers') {
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       } else if (hash === '#capabilities') {
         setTimeout(() => {
@@ -183,6 +231,7 @@ export default function App() {
       }
     };
     window.addEventListener('hashchange', updateRoute);
+    if (window.location.hash.startsWith('#sector-')) updateRoute();
     return () => window.removeEventListener('hashchange', updateRoute);
   }, []);
   useEffect(() => {
@@ -202,12 +251,12 @@ export default function App() {
 
   if (route === '#about-us') return <><AboutPage /><CookieConsent /></>;
   if (route === '#careers') return <><CareersPage /><CookieConsent /></>;
-  if (route.startsWith('#sector-')) return <><SectorPage sector={route.slice(8)} /><CookieConsent /></>;
   return <div className="pdf-site">
     <SiteNavbar />
     <main>
+      <div ref={heroRunwayRef} className="hero-runway">
       <section id="home" className="pdf-hero">
-        <HeroForge onFinish={() => setHeroTextReady(true)} />
+        <HeroForge scrollRef={heroRunwayRef} onFinish={(shown = true) => setHeroTextReady(shown)} />
         <div className="pdf-hero-inner">
           <h1 className={`hero-statement ${heroTextReady ? 'is-animated' : ''}`}>
             <div className="line-wrapper">
@@ -237,6 +286,7 @@ export default function App() {
           </div>
         </div>
       </section>
+      </div>
       <section id="capabilities" ref={capabilitiesRef} className={`pdf-capabilities-section ${capabilitiesVisible ? 'is-visible' : ''}`}>
         <div className="capabilities-intro-bar">
           <div className="sectors-lineup" aria-hidden="true">
@@ -276,22 +326,19 @@ export default function App() {
               <div className="wp-name">{titleCase(sectors[activeSector].name)}</div>
 
               <div className="wp-body">
-                <a href={sectors[activeSector].route} className="wp-media" aria-label={`Explore ${titleCase(sectors[activeSector].name)}`}>
+                <div className="wp-media">
                   <img
                     src={sectors[activeSector].image}
                     style={{ objectPosition: sectors[activeSector].imagePosition || 'center' }}
                     alt=""
                     onError={(e) => { const fb = sectors[activeSector].fallback; if (fb && !e.currentTarget.src.endsWith(fb)) e.currentTarget.src = fb; }}
                   />
-                </a>
+                </div>
 
                 <div className="wp-copy">
                   <div>
                     <h3 className="wp-title">{sentenceCase(sectors[activeSector].heading)}</h3>
                     <p className="wp-desc">{sectors[activeSector].description}</p>
-                    <a href={sectors[activeSector].route} className="wp-link">
-                      Explore {titleCase(sectors[activeSector].name)} <span aria-hidden="true">→</span>
-                    </a>
                   </div>
                   <ul className="wp-tags">
                     {sectors[activeSector].capabilities.map((item) => <li key={item}>{item}</li>)}
@@ -324,60 +371,7 @@ export default function App() {
         <header className="product-catalogue-heading pc-simple-head"><div><span>Products</span><h2>Standard range</h2></div></header>
         <ProductCarousel products={products} titleCase={titleCase} />
       </section>
-      <OurWork />
-      <section id="contact" className="pdf-contact ft">
-        <div className="ft-card">
-          <div className="ft-left">
-            <div className="ft-contact">
-              <h3 className="ft-label">Contact</h3>
-              <address>
-                C-94, TTC Industrial Area<br />
-                MIDC Turbhe, Navi Mumbai<br />
-                Maharashtra 400705<br />
-                India
-              </address>
-              <a href={`tel:${companyData.contact.phone.replaceAll(' ', '')}`}>{companyData.contact.phone}</a>
-              <a href={`mailto:${companyData.contact.email}`}>{companyData.contact.email}</a>
-              <img className="ft-flag" src="/images/flag-india.png" alt="India" width="58" height="39" />
-            </div>
-            <div className="ft-bottom-left">
-              <span className="ft-wordmark">anycomposites</span>
-              <nav className="ft-legal" aria-label="Legal">
-                <a href="#privacy">Privacy Policy</a>
-                <a href="#terms">Terms of Use</a>
-              </nav>
-            </div>
-          </div>
-          <div className="ft-right">
-            <div className="ft-cols">
-              <div>
-                <h3 className="ft-label">Sectors</h3>
-                <a href="#sector-aerospace">Aerospace</a>
-                <a href="#sector-uav-defence">UAV &amp; Defence</a>
-                <a href="#sector-automotive">Automotive</a>
-                <a href="#sector-medical">Medical</a>
-                <a href="#sector-sports">Sports</a>
-              </div>
-              <div>
-                <h3 className="ft-label">About Any Composites</h3>
-                <a href="#about-us">About us</a>
-                <a href="#manufacturing">Capabilities</a>
-                <a href="#products">Products</a>
-                <a href="#our-work">Our work</a>
-                <a href="#careers">Careers</a>
-                <a href={`mailto:${companyData.contact.email}`}>Contact</a>
-              </div>
-            </div>
-            <div className="ft-bottom-right">
-              <div className="ft-social">
-                <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={15} /></a>
-                <a href="https://www.instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={15} /></a>
-              </div>
-              <p className="ft-copy">© {new Date().getFullYear()} {companyData.legalName}. All rights reserved.</p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <SiteFooter />
     </main>
     <CookieConsent />
   </div>;

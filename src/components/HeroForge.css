@@ -30,114 +30,131 @@
   opacity: 1;
 }
 
-.hero-forge__story {
-  position: absolute;
-  left: 50%;
-  bottom: clamp(24px, 5vh, 48px);
-  z-index: 1;
-  display: grid;
-  justify-items: center;
-  gap: 14px;
-  width: min(92vw, 760px);
-  transform: translateX(-50%);
-}
-
-.hero-forge__caption {
-  margin: 0;
-  font-size: clamp(14px, 1.2vw, 17px);
-  line-height: 1.5;
-  text-align: center;
-  color: rgba(255, 255, 255, 0.86);
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.8);
-  animation: hf-caption 0.7s ease both;
-  transition: opacity 0.8s ease;
-}
-
-.hero-forge__caption span {
-  margin-right: 8px;
-  color: var(--ac-accent-soft, #82b4ff);
-}
-
 /* after the story, the headline takes over: caption steps back */
-.hero-forge.is-done .hero-forge__caption {
+
+/* chapter title above the caption */
+
+/* skip control: quiet, bottom left (the cookie banner owns bottom right); the only UI during the sequence */
+
+/* scene 2: engineering callouts pinned to the 3D scene */
+.hero-forge__callouts {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-forge__callout {
+  position: absolute;
+  left: 0;
+  top: 0;
   opacity: 0;
-  animation: none;
+  will-change: transform, opacity;
 }
 
-.hero-forge__stages {
-  display: flex;
-  gap: clamp(14px, 2.4vw, 36px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.hero-forge__callout .hf-dot {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(165, 139, 255, 0.9);
+}
+
+.hero-forge__callout .hf-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 52px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.75);
+  transform-origin: 0 0;
+  transform: rotate(-40deg);
+}
+
+.hero-forge__callout .hf-label {
+  position: absolute;
+  left: 40px;
+  top: -33px;
+  display: grid;
+  gap: 3px;
+  padding: 0 2px 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.75);
   white-space: nowrap;
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-100%);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
 }
 
-.hero-forge__stages li {
-  transition: color 0.5s ease;
-}
-
-.hero-forge__stages li.is-past {
-  color: rgba(255, 255, 255, 0.55);
-}
-
-.hero-forge__stages li.is-active {
+.hero-forge__callout .hf-label b {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   color: #fff;
 }
 
-@keyframes hf-caption {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
+.hero-forge__callout .hf-label em {
+  font-size: 11px;
+  font-style: normal;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.hero-forge__callout.is-left .hf-line {
+  transform: rotate(-140deg);
+}
+
+.hero-forge__callout.is-left .hf-label {
+  left: auto;
+  right: 40px;
+  text-align: right;
 }
 
 @media (max-width: 700px) {
-  .hero-forge__stages li { display: none; }
-  .hero-forge__stages li.is-active { display: block; }
+  .hero-forge__callout .hf-line { width: 34px; }
+  .hero-forge__callout .hf-label { left: 26px; top: -22px; }
+  .hero-forge__callout.is-left .hf-label { right: 26px; }
+  .hero-forge__callout .hf-label b,
+  .hero-forge__callout .hf-label em { font-size: 9.5px; }
 }
 
-/* chapter title above the caption */
-.hero-forge__title {
-  display: block;
-  margin-bottom: 8px;
-  font-family: var(--font-hero);
-  font-size: clamp(1.4rem, 2.4vw, 2.2rem);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  color: #fff;
+/* phones: the roller callout would crowd the tow callout */
+@media (max-width: 700px) {
+  .hero-forge__callout:nth-child(2) { display: none; }
 }
 
-.hero-forge__title span {
-  margin-right: 12px;
-  font-size: 0.55em;
-  vertical-align: middle;
-}
-
-.hero-forge__caption p {
-  margin: 0;
-}
-
-/* skip control: quiet, bottom left (the cookie banner owns bottom right); the only UI during the sequence */
-.hero-forge__skip {
+/* scroll cue at the start of the scroll-driven film */
+.hero-forge__scroll-cue {
   position: absolute;
-  left: clamp(16px, 3vw, 40px);
-  bottom: clamp(16px, 4vh, 36px);
-  z-index: 2;
-  padding: 8px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.35);
-  font-family: var(--font-hero);
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.75);
-  cursor: pointer;
-  pointer-events: auto;
-  transition: color 0.3s ease, border-color 0.3s ease;
+  left: 50%;
+  bottom: clamp(28px, 5vh, 48px);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transform: translateX(-50%);
+  font-family: var(--font-hero, sans-serif);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(236, 240, 246, 0.7);
+  pointer-events: none;
+  transition: opacity 0.4s ease;
 }
 
-.hero-forge__skip:hover {
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.6);
+.hero-forge__scroll-cue i {
+  display: block;
+  width: 1px;
+  height: 42px;
+  background: linear-gradient(180deg, rgba(236, 240, 246, 0.8), rgba(236, 240, 246, 0));
+  transform-origin: top;
+  animation: hf-cue 1.8s ease-in-out infinite;
+}
+
+@keyframes hf-cue {
+  0% { transform: scaleY(0); opacity: 0; }
+  40% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1) translateY(20px); opacity: 0; }
 }
