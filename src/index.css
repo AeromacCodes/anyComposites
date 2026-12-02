@@ -2950,7 +2950,7 @@ body,
 /* Hero: the landing film is driven by scroll. The hero pins while the page scrolls through this runway. */
 .pdf-site .hero-runway {
   position: relative;
-  height: 1500vh;
+  height: 2300vh;
 }
 
 .pdf-site .hero-runway > .pdf-hero {
@@ -2964,7 +2964,7 @@ body,
 
 @media (max-width: 760px) {
   .pdf-site .hero-runway {
-    height: 1150vh;
+    height: 1700vh;
   }
 }
 
@@ -3657,4 +3657,28 @@ html body .pdf-site #products {
   .pdf-site .pdf-hero h1.hero-statement em {
     font-size: clamp(1.2rem, 6.4vw, 2.2rem);
   }
+}
+
+/* Footer content: a size up for readability */
+.pdf-site .ft-contact address {
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.55;
+}
+
+.pdf-site .ft-contact a,
+.pdf-site .ft-cols a {
+  font-size: clamp(15px, 1.2vw, 17px);
+}
+
+.pdf-site .ft-cols a {
+  line-height: 2;
+}
+
+.pdf-site .ft-label {
+  font-size: 13px;
+}
+
+.pdf-site .ft-legal a,
+.pdf-site .ft-copy {
+  font-size: 12.5px;
 }

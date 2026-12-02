@@ -1820,7 +1820,7 @@ gl_FragColor.a *= 0.16 * smoothstep(-2.2, -1.0, vWY);`,
         const target = sp > 0.0005 ? Math.max(intro, scrollT) : intro;
         if (target === intro && story <= intro + 0.002) story = intro;
         else {
-          story += (target - story) * (1 - Math.exp(-dt * 3));
+          story += (target - story) * (1 - Math.exp(-dt * 2));
           if (Math.abs(target - story) < 0.002) story = target;
         }
         if (cueRef.current) cueRef.current.style.opacity = String(1 - clamp01(sp * 25));

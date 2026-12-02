@@ -42,6 +42,7 @@ export default function SiteNavbar() {
     if (!open) return undefined;
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    window.__lenis?.stop();
     const onKey = (e) => {
       if (e.key === 'Escape') {
         setOpen(false);
@@ -51,6 +52,7 @@ export default function SiteNavbar() {
     window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = prev;
+      window.__lenis?.start();
       window.removeEventListener('keydown', onKey);
     };
   }, [open]);

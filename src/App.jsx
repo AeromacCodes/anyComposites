@@ -191,7 +191,9 @@ export default function App() {
     const runwayTop = window.scrollY + rect.top;
     const scrollableDistance = runway.offsetHeight - window.innerHeight;
     const targetScroll = runwayTop + (index / (sectors.length - 1)) * scrollableDistance;
-    window.scrollTo({ top: targetScroll, behavior });
+    const lenis = window.__lenis;
+    if (lenis) lenis.scrollTo(targetScroll, { immediate: behavior !== 'smooth', duration: 1.2 });
+    else window.scrollTo({ top: targetScroll, behavior });
   };
 
   useEffect(() => {
@@ -221,12 +223,12 @@ export default function App() {
       } else if (hash === '#capabilities') {
         setTimeout(() => {
           const el = document.getElementById('capabilities');
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
+          if (el) { if (window.__lenis) window.__lenis.scrollTo(el, { duration: 1.4 }); else el.scrollIntoView({ behavior: 'smooth' }); }
         }, 50);
       } else if (hash) {
         setTimeout(() => {
           const el = document.querySelector(hash);
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
+          if (el) { if (window.__lenis) window.__lenis.scrollTo(el, { duration: 1.4 }); else el.scrollIntoView({ behavior: 'smooth' }); }
         }, 50);
       }
     };

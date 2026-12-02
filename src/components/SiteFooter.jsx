@@ -1,4 +1,4 @@
-import { Instagram, Linkedin } from 'lucide-react';
+import { Linkedin } from 'lucide-react';
 import { companyData } from '../data/anyCompositesData';
 
 // Site footer: white card on black (used on the home page and the About page)
@@ -52,8 +52,7 @@ export default function SiteFooter() {
           </div>
           <div className="ft-bottom-right">
             <div className="ft-social">
-              <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={15} /></a>
-              <a href="https://www.instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={15} /></a>
+              <a href="https://www.linkedin.com/company/alta-volant-services/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={20} /></a>
             </div>
             <p className="ft-copy">© {new Date().getFullYear()} Any Composites. All rights reserved.</p>
           </div>

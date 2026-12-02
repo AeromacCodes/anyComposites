@@ -3,6 +3,8 @@ import ReactDOM from 'react-dom/client'
 import App from './App'
 import './index.css'
 import { initReveal } from './reveal'
+import { initSmoothScroll } from './smoothScroll'
+import 'lenis/dist/lenis.css'
 
 // a refresh always starts the site from the beginning (top of the landing film), not where the visitor was
 if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
@@ -46,3 +48,4 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 )
 
 initReveal()
+initSmoothScroll()
