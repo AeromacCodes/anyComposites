@@ -1,4 +1,3 @@
-import { Car, Cross, Plane, ShieldCheck, Trophy } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { companyData } from './data/anyCompositesData';
 import AboutPage from './AboutPage';
